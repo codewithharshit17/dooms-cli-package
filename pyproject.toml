@@ -1,0 +1,28 @@
+# Define setuptools metadata, runtime dependencies, and the ``dooms`` script.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dooms-cli"
+version = "0.1.0"
+description = "A theatrical terminal countdown with a subtle green smoke effect."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Dooms CLI contributors" },
+]
+dependencies = [
+    "rich>=13.0",
+    "pyfiglet>=1.0",
+]
+
+[project.scripts]
+dooms = "dooms.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dooms*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
